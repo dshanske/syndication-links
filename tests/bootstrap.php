@@ -21,8 +21,7 @@ function _manually_load_plugin() {
 tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
 
 /*
- * Load the POSSE code too. syndication_links_init() only loads the provider
- * classes when POSSE is enabled, and it runs once, on plugins_loaded.
+ * Enable POSSE before the providers are registered on init.
  */
 tests_add_filter(
 	'pre_option_syndication_posse_enable',
