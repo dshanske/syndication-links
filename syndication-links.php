@@ -131,6 +131,17 @@ function syndication_links_init() {
 		);
 	}
 
+	add_action( 'init', 'syndication_links_init_providers', 0 );
+}
+
+/**
+ * Registers the text domain before providers translate their names.
+ *
+ * Run before providers' own init callbacks and the Post Kinds check.
+ */
+function syndication_links_init_providers() {
+	load_plugin_textdomain( 'syndication-links', false, basename( __DIR__ ) . '/languages/' );
+
 	if ( 1 === intval( get_option( 'syndication_posse_enable', 0 ) ) ) {
 		syndication_links_load(
 			array(
@@ -205,11 +216,9 @@ function syndication_links_init() {
 				);
 		}
 
-		// Providers that need Post Kinds. Its functions load on plugins_loaded at the same
-		// priority as this, so check once every plugin has loaded.
+		// Check for Post Kinds after the other providers have registered.
 		add_action( 'init', 'syndication_links_register_post_kinds_providers', 5 );
 	}
-	load_plugin_textdomain( 'syndication-links', false, basename( __DIR__ ) . '/languages/' );
 }
 
 	add_action( 'plugins_loaded', 'syndication_links_init', 11 );
